@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<!--
+  KI-GENERIERT / KI-KENNZEICHNUNG
+  Diese Datei wurde am 02.12.2026 mit KI-Unterstützung über Arena.ai Agent Mode erstellt.
+  Konzept, HTML, CSS und JavaScript: KI-generiert.
+  Auswahl, Prüfung und Einbindung in das Schulprojekt: durch die Projektgruppe.
+  Keine Änderung am GitHub-Repository durch die KI.
+-->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#151713">
+  <meta name="description" content="Interaktiver 3D-Rundgang der Kunstgalerie N. A. GmbH – Ausstellung 2026/2027.">
+  <title>3D-Rundgang | Kunstgalerie N. A. GmbH</title>
+
+  <link rel="icon" href="favicon_io/favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="gallery3d.css">
+
+  <!-- Three.js wird als ES-Modul in gallery3d.js geladen. -->
+  <script type="module" src="gallery3d.js"></script>
+</head>
+<body>
+  <main id="app">
+    <div id="viewport">
+      <canvas id="gallery-canvas" aria-label="Begehbare dreidimensionale Kunstgalerie"></canvas>
+    </div>
+
+    <!-- Ladebildschirm -->
+    <section id="loading-screen" class="loading-screen" aria-live="polite">
+      <div class="loading-monogram" aria-hidden="true">N·A</div>
+      <p class="loading-kicker">Kunstgalerie N. A. GmbH</p>
+      <h1>Der Raum wird vorbereitet.</h1>
+      <div class="loading-track" aria-hidden="true">
+        <span id="loading-bar"></span>
+      </div>
+      <p id="loading-status" class="loading-status">Architektur und Kunstwerke werden geladen …</p>
+      <p class="loading-ai">3D-Umgebung und Code mit KI erstellt</p>
+    </section>
+
+    <!-- Hauptnavigation -->
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Zur Startseite">
+        <span class="brand-mark">N·A</span>
+        <span class="brand-copy">
+          <strong>Kunstgalerie</strong>
+          <small>Ausstellung 2026/2027</small>
+        </span>
+      </a>
+
+      <div class="topbar-exhibition" aria-hidden="true">
+        <span>Saal 01</span>
+        <i></i>
+        <span>Kunst im Dialog</span>
+      </div>
+
+      <nav class="top-actions" aria-label="Galerienavigation">
+        <button id="open-index" class="text-button" type="button">
+          Werke <span class="count-badge">08</span>
+        </button>
+        <button id="open-help" class="icon-button" type="button" aria-label="Steuerung und Hilfe öffnen">?</button>
+        <a class="text-link" href="galerie.html">2D-Galerie <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <!-- Orientierung -->
+    <aside class="minimap-card" aria-label="Grundriss der Galerie">
+      <div class="minimap-heading">
+        <span>Grundriss</span>
+        <span>27 × 15 m</span>
+      </div>
+      <canvas id="minimap" width="208" height="124" aria-label="Position im Raum"></canvas>
+      <div class="minimap-legend"><span class="legend-dot"></span> Dein Standort <span class="legend-line"></span> Kunstwerk</div>
+    </aside>
+
+    <div class="room-caption">
+      <span class="room-number">01</span>
+      <span><strong>Großer Saal</strong><small>Acht Positionen · eine Sammlung</small></span>
+    </div>
+
+    <!-- Fadenkreuz und Kontextaktion -->
+    <div id="crosshair" class="crosshair" aria-hidden="true"><span></span><span></span></div>
+    <div id="artwork-prompt" class="artwork-prompt" hidden>
+      <span class="prompt-key">E</span>
+      <span><small>Kunstwerk ausgewählt</small><strong id="prompt-title"></strong></span>
+      <span class="prompt-action">Öffnen ↗</span>
+    </div>
+
+    <div class="desktop-hint" aria-hidden="true">
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Bewegen</span>
+      <i></i>
+      <span><kbd>Maus</kbd> Umsehen</span>
+      <i></i>
+      <span><kbd>E</kbd> Werk öffnen</span>
+      <i></i>
+      <span><kbd>Esc</kbd> Pause</span>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Start -->
+    <section id="intro-screen" class="intro-screen" hidden>
+      <div class="intro-veil"></div>
+      <div class="intro-card">
+        <p class="eyebrow"><span></span> Eine Ausstellung zum Begehen</p>
+        <h1>Tritt ein.<br><em>Bleib stehen.</em></h1>
+        <p class="intro-lead">Acht Werke. Ein Raum. Entdecke Malerei, Fotografie und Porzellan – nicht hinter Glas, sondern in deinem eigenen Tempo.</p>
+        <div class="intro-actions">
+          <button id="start-button" class="primary-button" type="button" disabled>
+            <span>Galerie betreten</span><span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="secondary-button" type="button" data-open-index>Werke ansehen</button>
+        </div>
+        <div class="intro-facts">
+          <span><strong>08</strong> Positionen</span>
+          <span><strong>360°</strong> Rundgang</span>
+          <span><strong>DE</strong> Ausstellungstexte</span>
+        </div>
+        <p class="ai-disclosure"><strong>KI-Kennzeichnung:</strong> 3D-Umgebung, HTML/CSS/JS und deutsche Kurzinformationen wurden mit KI erstellt. Die Quellen sind bei jedem Werk verlinkt.</p>
+      </div>
+      <p class="intro-side-note">Kunst im Dialog · 2026/2027</p>
+    </section>
+
+    <!-- Pause -->
+    <section id="pause-screen" class="pause-screen" hidden>
+      <div class="pause-card">
+        <p class="eyebrow">Rundgang pausiert</p>
+        <h2 id="pause-title">Der Raum wartet auf dich.</h2>
+        <p id="pause-copy">Setze deinen Besuch fort oder springe direkt zu einem Kunstwerk.</p>
+        <div class="pause-actions">
+          <button id="resume-button" class="primary-button" type="button">Weitergehen <span aria-hidden="true">→</span></button>
+          <button class="secondary-button" type="button" data-open-index>Werk auswählen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Werkverzeichnis -->
+    <div id="index-backdrop" class="index-backdrop" hidden></div>
+    <aside id="artwork-index" class="artwork-index" aria-label="Werkverzeichnis" aria-hidden="true">
+      <header class="index-header">
+        <div>
+          <p class="eyebrow">Sammlung · 08 Positionen</p>
+          <h2>Werkverzeichnis</h2>
+        </div>
+        <button id="close-index" class="round-close" type="button" aria-label="Werkverzeichnis schließen">×</button>
+      </header>
+      <p class="index-intro">Wähle ein Werk, um direkt davor zu stehen. Ein Klick auf das Bild im Raum öffnet seine Geschichte.</p>
+      <ol id="artwork-list" class="artwork-list"></ol>
+      <footer class="index-footer">
+        <span>KI-Kennzeichnung</span>
+        <p>Code, Raumkonzept und deutsche Kurzinformationen wurden mit KI erstellt. Fehlende Angaben wurden nicht ergänzt oder erfunden.</p>
+      </footer>
+    </aside>
+
+    <!-- Vollbild-Werkansicht -->
+    <dialog id="artwork-dialog" class="artwork-dialog" aria-labelledby="modal-title">
+      <button id="close-artwork" class="modal-close" type="button" aria-label="Werkansicht schließen">×</button>
+      <div class="modal-layout">
+        <div id="modal-visual" class="modal-visual">
+          <div class="modal-image-wrap">
+            <img id="modal-image" alt="">
+          </div>
+          <div class="visual-toolbar">
+            <span id="modal-image-caption"></span>
+            <button id="fullscreen-image" type="button">Bild vergrößern <span aria-hidden="true">⛶</span></button>
+          </div>
+        </div>
+
+        <article class="modal-details">
+          <p id="modal-kicker" class="eyebrow"></p>
+          <h2 id="modal-title"></h2>
+          <p id="modal-artist" class="modal-artist"></p>
+          <p id="modal-type" class="modal-type"></p>
+
+          <dl class="fact-grid">
+            <div><dt>Jahr</dt><dd id="modal-year"></dd></div>
+            <div><dt>Entstehungsort</dt><dd id="modal-origin"></dd></div>
+            <div><dt>Technik / Material</dt><dd id="modal-technique"></dd></div>
+            <div><dt>Standort / Sammlung</dt><dd id="modal-location"></dd></div>
+          </dl>
+
+          <section class="history-section">
+            <h3>Geschichte &amp; Kontext</h3>
+            <p id="modal-history"></p>
+            <p id="modal-context"></p>
+          </section>
+
+          <section class="credit-section">
+            <h3>Bild- und Quellenachweis</h3>
+            <p id="modal-credit"></p>
+            <div id="modal-sources" class="source-links"></div>
+            <p class="modal-ai-note"><strong>KI-Kennzeichnung:</strong> Diese deutsche Kurzinformation und ihre Zusammenstellung wurden mit KI erstellt. Maßgeblich sind die verlinkten Originalquellen. Stand der Recherche: 02.12.2026.</p>
+          </section>
+
+          <nav class="modal-pagination" aria-label="Zwischen Kunstwerken wechseln">
+            <button id="previous-artwork" type="button"><span aria-hidden="true">←</span> <span>Vorheriges</span></button>
+            <span id="modal-counter"></span>
+            <button id="next-artwork" type="button"><span>Nächstes</span> <span aria-hidden="true">→</span></button>
+          </nav>
+        </article>
+      </div>
+    </dialog>
+
+    <!-- Hilfe -->
+    <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title">
+      <button id="close-help" class="round-close help-close" type="button" aria-label="Hilfe schließen">×</button>
+      <p class="eyebrow">Dein Besuch · kurz erklärt</p>
+      <h2 id="help-title">So bewegst du dich.</h2>
+      <div class="help-grid">
+        <section><h3>Am Computer</h3><p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> oder Pfeiltasten zum Gehen. Maus zum Umsehen, <kbd>Shift</kbd> für schnelleres Gehen.</p></section>
+        <section><h3>Kunst entdecken</h3><p>Ein Werk anvisieren und klicken oder <kbd>E</kbd> drücken. Im geöffneten Werk kannst du mit den Pfeiltasten blättern.</p></section>
+        <section><h3>Auf dem Smartphone</h3><p>Linker Joystick zum Gehen. Auf einer freien Fläche wischen, um dich umzusehen. Tippe ein Bild an oder nutze den Button „Werk öffnen“.</p></section>
+        <section><h3>Direkt springen</h3><p>Über „Werke“ erreichst du das vollständige Verzeichnis und wirst ohne Umwege vor das ausgewählte Werk gesetzt.</p></section>
+      </div>
+      <p class="help-ai-note">Diese 3D-Umgebung wurde vollständig mit KI-Unterstützung erstellt und ist als Schulprojekt gekennzeichnet.</p>
+      <button id="help-start" class="primary-button" type="button">Verstanden <span aria-hidden="true">→</span></button>
+    </dialog>
+
+    <!-- Touch-Steuerung -->
+    <div id="mobile-controls" class="mobile-controls" hidden>
+      <div id="joystick" class="joystick" aria-label="Bewegungsjoystick">
+        <div id="joystick-knob" class="joystick-knob"></div>
+      </div>
+      <button id="mobile-interact" class="mobile-interact" type="button">Werk öffnen <span aria-hidden="true">↗</span></button>
+    </div>
+
+    <noscript>
+      <div class="noscript-message">Bitte aktiviere JavaScript, um den 3D-Rundgang zu betreten. Die <a href="galerie.html">2D-Galerie</a> funktioniert auch ohne JavaScript.</div>
+    </noscript>
+  </main>
+</body>
+</html>
