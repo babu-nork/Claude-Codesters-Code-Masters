@@ -1404,6 +1404,18 @@ function bindEvents() {
 
   document.addEventListener("pointerlockerror", enableFreeLook);
 
+  // KI-FIX: Bei aktiver Pointer-Lock-Steuerung die Mausbewegung auf die
+  // Kamera übertragen. Ohne diesen Handler bleibt der Cursor zwar fixiert,
+  // aber der Blick verändert sich nicht.
+  document.addEventListener("mousemove", (event) => {
+    if (!state.pointerLocked || state.paused || state.modalOpen || state.indexOpen || state.helpOpen) return;
+    const sensitivity = 0.0022;
+    yaw -= event.movementX * sensitivity;
+    pitch -= event.movementY * sensitivity;
+    pitch = THREE.MathUtils.clamp(pitch, -1.18, 1.18);
+    updateCameraRotation();
+  });
+
   dom.canvas.addEventListener("click", (event) => {
     if (!state.started || state.paused || state.modalOpen) return;
     if (state.pointerLocked) {
