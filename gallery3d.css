@@ -1032,18 +1032,35 @@ kbd {
 .modal-image-wrap {
   position: absolute;
   inset: 0 0 54px;
-  display: grid;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
   padding: 54px 58px 30px;
-  place-items: center;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
 .modal-image-wrap img {
   display: block;
-  width: 100%;
-  height: 100%;
+  flex: 0 0 auto;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
   filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .36));
   user-select: none;
+}
+
+/* KI-FIX: Hochformate erhalten eine eigene, klar begrenzte Bildbühne.
+   JavaScript berechnet zusätzlich die exakten Seitenmaße in Pixeln. */
+.modal-image-wrap[data-orientation="portrait"] {
+  background: radial-gradient(circle at 50% 42%, #303229 0%, #181a15 68%, #10120f 100%);
+}
+
+.modal-image-wrap[data-orientation="portrait"] img {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .07);
 }
 
 .visual-toolbar {

@@ -200,32 +200,32 @@ const ARTWORKS = [
     ]
   },
   {
-    id: "alice-teapot",
-    title: "Teapot “Alice 2”",
-    artist: "Cecilia Coppola",
-    artistDates: "Keramikerin · Rimini",
-    year: "2020",
-    origin: "Rimini, Italien · Wirkungsort der Künstlerin",
-    technique: "Porzellan · handgefertigte Keramik",
-    location: "Künstlerin / Kunstgalerie.de · Objektbestand nicht angegeben",
-    type: "Porzellanobjekt · Skulptur und Gebrauchsform",
-    image: "Kunstwerke/cecilia-coppola-alice-2-teapot-porcelain-768x488.jpg.webp",
-    alt: "Teapot Alice 2 – fantasievolle Teekanne aus Porzellan von Cecilia Coppola",
-    aspect: 768 / 488,
-    maxWidth: 2.9,
-    maxHeight: 2.1,
+    id: "painted-texture-background",
+    title: "Painted Texture Background",
+    artist: "eluela31 (Edith Lüthi)",
+    artistDates: "Künstlerin und Fotografin · Pratteln, Schweiz",
+    year: "2015 · aufgenommen am 09.08.",
+    origin: "Nicht angegeben · Wirkungsort der Urheberin: Pratteln, Schweiz",
+    technique: "Digitale Fotografie · Fujifilm X30 · Motivtechnik nicht angegeben",
+    location: "Pixabay / Canva · Online-Bestand",
+    type: "Fotografie einer abstrakten Mal- und Materialstruktur",
+    image: "Kunstwerke/Screenshot 2026-12-02 at 22-16-21 Painted Texture Background - Photos by Canva.png",
+    alt: "Painted Texture Background – abstrakte farbige Struktur mit expressiven Pinselspuren",
+    aspect: 417 / 556,
+    maxWidth: 2.0,
+    maxHeight: 2.6,
     wall: "north",
     x: 8.45,
     history:
-      "Die Künstlerin führt das Objekt als „Alice’s Teapot II“; die deutsche Kunstgalerie.de datiert „Teapot Alice 2“ auf 2020. Coppola lebt und arbeitet in Rimini und verbindet Keramik mit Motiven aus Literatur, Märchen und Mythologie.",
+      "Die Urheberin eluela31 veröffentlichte die Aufnahme am 9. August 2015; der Pixabay-Datensatz nennt den 6. Juni 2017 als Upload-Datum. Canva führt dieselbe Datei unter dem Titel „Painted Texture Background“. Die lokale Datei ist ein hochformatiger Ausschnitt dieser Bildquelle.",
     context:
-      "Die Teekanne ist Coppolas wiederkehrendes Lieblingsmotiv. Sie versteht ihre Keramik häufig als Gebrauchsgegenstand, der durch eine fantastische Perspektive überraschend und lebendig wird. Für genau dieses Objekt nennt die Quelle keine Maße oder Auflage.",
+      "Das Bild zeigt eine abstrakte, farbige Struktur und wird bei Pixabay unter anderem mit den Begriffen „abstract“, „structure“, „expressive“ und „painting“ verschlagwortet. Der Datensatz belegt weder einen Aufnahmeort noch die genaue Technik des fotografierten Motivs. Diese Angaben bleiben deshalb offen; Pratteln ist der im Künstlerprofil genannte Wirkungsort, nicht ein gesicherter Entstehungsort dieses Bildes.",
     credit:
-      "Abbildung und Objektdaten: Kunstgalerie.de, Cecilia Coppola. Biografie und künstlerische Einordnung: Kunstgalerie.de sowie Künstlerporträt von bon ton. Die Ortsangabe bezeichnet den belegten Wirkungsort, nicht zwingend den nachgewiesenen Herstellungsort dieses Einzelstücks.",
+      "Bild: eluela31 (Edith Lüthi), Pixabay, über Canva. Aufnahmedatum und Kameradaten: Pixabay-Datensatz 2371826. Die Datei wurde aus dem aktuellen Ordner Kunstwerke übernommen.",
     sources: [
-      { label: "Kunstgalerie.de · Objekt", url: "https://www.kunstgalerie.de/cecilia-coppola/" },
-      { label: "Cecilia Coppola · Teapots", url: "https://www.ceciliacoppola.com/en/artistic-teapots" },
-      { label: "bon ton · Künstlerporträt", url: "https://www.bonton-keramik.com/en/pages/cecilia-coppola" }
+      { label: "Canva · Painted Texture Background", url: "https://www.canva.com/photos/MADQ5C2nUr8-painted-texture-background/" },
+      { label: "Pixabay · Originaldatensatz", url: "https://pixabay.com/photos/abstract-art-background-structure-2371826/" },
+      { label: "Pixabay · Profil eluela31", url: "https://pixabay.com/users/eluela31-4894494/" }
     ]
   },
   {
@@ -285,6 +285,7 @@ const dom = {
   artworkList: $("#artwork-list"),
   dialog: $("#artwork-dialog"),
   modalImage: $("#modal-image"),
+  modalImageWrap: $(".modal-image-wrap"),
   modalVisual: $("#modal-visual"),
   modalSources: $("#modal-sources"),
   minimap: $("#minimap"),
@@ -1025,11 +1026,47 @@ function buildArtworkIndex() {
   });
 }
 
+function fitArtworkImage() {
+  // KI-FIX: Das Bild wird auf seine tatsächlichen Seitenverhältnisse
+  // eingepasst. Gerade Hochformate sollen vollständig sichtbar bleiben und
+  // weder im Dialog noch in der nativen Vollbildansicht beschnitten werden.
+  const image = dom.modalImage;
+  const wrap = dom.modalImageWrap;
+  if (!image.naturalWidth || !image.naturalHeight || !wrap) return;
+
+  const style = window.getComputedStyle(wrap);
+  const availableWidth = Math.max(
+    1,
+    wrap.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+  );
+  const availableHeight = Math.max(
+    1,
+    wrap.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom)
+  );
+  const scale = Math.min(
+    availableWidth / image.naturalWidth,
+    availableHeight / image.naturalHeight
+  );
+  const width = Math.max(1, Math.floor(image.naturalWidth * scale));
+  const height = Math.max(1, Math.floor(image.naturalHeight * scale));
+  const orientation = image.naturalHeight > image.naturalWidth ? "portrait" : "landscape";
+
+  image.style.width = `${width}px`;
+  image.style.height = `${height}px`;
+  image.dataset.orientation = orientation;
+  wrap.dataset.orientation = orientation;
+}
+
 function fillArtworkDialog(index) {
   const art = ARTWORKS[index];
   state.currentModal = index;
+  dom.modalImage.onload = () => {
+    fitArtworkImage();
+    window.requestAnimationFrame(fitArtworkImage);
+  };
   dom.modalImage.src = encodeURI(art.image);
   dom.modalImage.alt = art.alt;
+  dom.modalImage.dataset.orientation = art.aspect < 1 ? "portrait" : "landscape";
   $("#modal-image-caption").textContent = `${String(index + 1).padStart(2, "0")} / 08 · ${art.title}`;
   $("#modal-kicker").textContent = `Werk ${String(index + 1).padStart(2, "0")} · Großer Saal`;
   $("#modal-title").textContent = art.title;
@@ -1070,7 +1107,21 @@ function openArtwork(index) {
 }
 
 function closeArtwork() {
-  if (dom.dialog.open) dom.dialog.close();
+  if (!dom.dialog.open) return;
+
+  // KI-FIX: Der Klick auf „Schließen“ ist bereits eine Nutzeraktion. Die
+  // Pointer-Lock-Anfrage wird deshalb noch in demselben Ablauf gestellt.
+  // So kann der Rundgang ohne einen zusätzlichen Klick in den Raum direkt
+  // weitergehen. Falls der Browser Pointer Lock ablehnt, übernimmt der
+  // vorhandene Freie-Blick-Modus ohne Pause.
+  const resumeDirectly = state.started && !isTouch;
+  dom.dialog.close();
+
+  if (state.started) {
+    state.paused = false;
+    syncUI();
+  }
+  if (resumeDirectly) requestWalk();
 }
 
 function stepArtwork(direction) {
@@ -1368,7 +1419,15 @@ function bindEvents() {
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
+    if (state.modalOpen) fitArtworkImage();
     updateMinimap();
+  });
+
+  document.addEventListener("fullscreenchange", () => {
+    if (state.modalOpen) {
+      fitArtworkImage();
+      window.requestAnimationFrame(fitArtworkImage);
+    }
   });
 
   window.addEventListener("keydown", (event) => {
@@ -1525,16 +1584,17 @@ function bindEvents() {
   $("#next-artwork").addEventListener("click", () => stepArtwork(1));
   dom.dialog.addEventListener("close", () => {
     state.modalOpen = false;
-    state.paused = !isTouch;
-    if (isTouch) state.paused = false;
+    // Nach dem Schließen direkt weitergehen – kein zusätzlicher Klick auf
+    // „Weitergehen“ und keine stehenbleibende Pause. closeArtwork() hat die
+    // Maussteuerung bereits innerhalb der auslösenden Nutzeraktion angefragt.
+    if (state.started) state.paused = false;
     syncUI();
+    window.requestAnimationFrame(fitArtworkImage);
   });
-  dom.dialog.addEventListener("cancel", () => {
-    window.setTimeout(() => {
-      state.modalOpen = false;
-      state.paused = !isTouch;
-      syncUI();
-    }, 0);
+  dom.dialog.addEventListener("cancel", (event) => {
+    // Escape ebenfalls über denselben Wiederaufnahmeweg führen.
+    event.preventDefault();
+    closeArtwork();
   });
 
   $("#help-dialog").addEventListener("close", () => {
