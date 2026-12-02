@@ -21,9 +21,12 @@ main p {
   padding: 5px;
 }
 .vorschau {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: start;
+  column-count: 2;
+  column-gap: 20px;
+}
+.vorschau .werk {
+  break-inside: avoid;
+  margin: 0 0 30px 0;
 }
 #weiter {
   list-style: none;
