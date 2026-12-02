@@ -24,6 +24,9 @@ main p {
   display: grid;
   grid-template-columns: auto auto;
 }
+#weiter {
+  list-style: none;
+}
 .werk {
   margin: 70px;
   margin-bottom: 30px;
