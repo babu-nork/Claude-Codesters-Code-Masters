@@ -39,6 +39,7 @@ main p {
   padding: 15px;
   background-color: #0000007c;
   border-radius: 10px;
+  width: 250px;
 }
 .vorschau_index {
   display: flex;
