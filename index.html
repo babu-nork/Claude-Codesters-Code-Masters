@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de" class="index">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- ändert  die Skalierung auf Mobilgeräten-->
+        <title>Kunstgalerie N. A. GmbH</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="icon" href="favicon_io/favicon.ico" type="image/x-icon"> <!-- Icon hinzugefügt -->
+        <script src="button.js" defer></script> <!-- Button-Skript hinzugefügt -->
+    </head>
+    <body>
+        <header>
+            <nav class="navbar">
+                <ul class="nav-links">
+                    <li><a aria-current="page" href="#home">Startseite</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="#footer">Kontakt</a></li>
+                    <li><a href="walkthrough.html">3D-Umgebung</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section class="home">
+                <h1>Kunstgalerie N. A. GmbH</h1>
+                <p>Willkommen auf unserer Website – wir zeigen, was unsere Kunst auszeichnet.</p>
+                <div class="start">
+                    <li><a href="galerie.html">Zur Galerie</a></li>
+                    <li><a href="walkthrough.html">3D-Umgebung entdecken</a></li>
+                </div>
+            </section>
+            <section id="auswahl_index">
+                <h2></h2>
+                <div class="vorschau_index">
+                    <article class="werk_index">
+                        <img src="Kunstwerke/cecilia-coppola-alice-2-teapot-porcelain-768x488.jpg.webp" alt="Alice 2 Teapot">
+                        <h3>Alice 2 Teapot</h3>
+                        <p>Künstler: CECILIA COPPOLA</p>
+                    </article>
+                </div>
+                 <p><a href="galerie.html">Ganze Galerie ansehen &rarr;</a></p>
+            </section>
+               
+            <section id="erlärung">
+                <p>Eure lokale Kunstgalerie</p>
+                <p>
+                    Wir betrachten nicht nur die Popularität, sondern auch:
+                    <ul>
+                        <li>Einzigartigkeit</li>
+                        <li>Invention</li>
+                        <li>Mühe</li>
+                    </ul>
+                </p>
+                <p>... aber auch die </p>
+            </section>
+
+            
+        </main>
+
+        <footer class="footer" id="footer">
+            <div class="footer-content">
+                <table>
+                    <tr>
+                        <th>Impressum</th>
+                        <th>Kontakt</th>
+                    </tr>
+                    <tr>
+                        <td>
+                            <p>Kunstgalerie N. A. GmbH</p>
+                            <p>Wiesenau 30,</p>
+                            <p>61267 Neu-Anspach</p>
+                            <p>Deutschland</p>
+                        </td>
+                        <td>
+                            <p>Email: info@kunstgalerie.de</p>
+                            <p>Telefon: +49 123 456789</p>
+                            <p>                                                <!-- Formular-Button mit KI erstellt -->
+                                <button type="button" id="open-form-btn">Kontaktiere uns!</button>
+                                <dialog id="form-modal">
+                                <form method="dialog" class="modal-box">
+                                    <div class="modal-header">
+                                    <h2>Kontaktformular</h2>
+                                    <button type="button" id="close-form-btn" aria-label="Schließen">✕</button>
+                                    </div>
+
+                                    <label for="name-input">Name</label>
+                                    <input type="text" id="name-input" name="name" required>
+
+                                    <label for="msg-input">Nachricht</label>
+                                    <textarea id="msg-input" name="message" rows="4" required></textarea>
+
+                                    <div class="modal-actions">
+                                    <button type="button" id="cancel-form-btn">Abbrechen</button>
+                                    <button type="submit" id="submit-form-btn">Absenden</button>
+                                    </div>
+                                </form>
+                                </dialog>
+                            </p>                                                <!-- ende Formular-Button -->
+                            
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <p>&copy; 2026 Kunstgalerie N. A. GmbH. Alle Rechte vorbehalten.</p>
+        </footer>
+    </body>
+</html>
