@@ -5,7 +5,7 @@
 html, body {
   margin: 0;
   padding: 0;
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Helvetica', sans-serif;
 }
 
 .index {
@@ -65,10 +65,17 @@ main p {
   border-radius: 6px;
 }
 .vorschau_index {
-  display: flex;
+  display: inline-block;
+  margin: 0 auto;
+}
+.vorschau_index .werk_index{
+  break-inside: avoid;
 }
 .werk_index {
-  margin: 70px;
+  display: inline-block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 50px 5px 0 70px;
   margin-bottom: 30px;
   color: white;
   border: 2px solid black;
