@@ -13,9 +13,18 @@ html, body {
   background-size: cover;
   
 }
-
-#erklaerung{
+#erklaerung h2 {
+  font-family: 'Helvetica';
+  font-weight: bold;
+  font-size: 2em;
+  color: white;
+  text-decoration: underline;
+}
+#erklaerung {
   text-align: center;
+}
+#erklaerung ul {
+  list-style: none;
 }
 h1, h2 {
   margin-left: 15px;
