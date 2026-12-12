@@ -6,15 +6,16 @@ html, body {
   margin: 0;
   padding: 0;
   font-family: 'Helvetica', sans-serif;
+  display: flex;
+  flex-direction: column;
 }
-
 .index {
   background-image: url("Kunstwerke/chloe-5djqaTEjwNo-unsplash.jpg"); 
   background-size: cover;
   
 }
 #erklaerung h2 {
-  font-family: 'Helvetica';
+  font-family: 'Helvetica', sans-serif;
   font-weight: bold;
   font-size: 2em;
   color: white;
@@ -26,11 +27,15 @@ html, body {
 #erklaerung ul {
   list-style: none;
 }
+h3{
+  font-size: 1.5em;
+  margin-left: 20px;
+}
 h1, h2 {
   margin-left: 15px;
 }
 main p {
-  font-family: 'Helvetica';
+  font-family: 'Helvetica', sans-serif;
   padding: 5px;
 }
 .vorschau {
@@ -84,7 +89,7 @@ main p {
   border-radius: 10px;
 }
 .home h1 {
-  font-family: 'Helvetica';
+  font-family: 'Helvetica', sans-serif;
   font-weight: bold;
   font-size: 4em;
   color: white;
@@ -113,15 +118,18 @@ main {
   text-decoration: none;
   border-radius: 5px;
   color: white;
-  background-color: #613c277c;
+  background-color: #0000008d;
   font-size: 20px;
   box-shadow: #0000007c 0px 2px 6px;
+  font-family: 'helvetica', sans-serif;
 }
 
 .footer {
   background-color: #0000007c;
   color: #ffffff;
+  margin-bottom: 0;
 }
+
 .footer-content {
   display: flex;
   text-align: center;

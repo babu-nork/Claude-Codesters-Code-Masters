@@ -229,31 +229,32 @@ const ARTWORKS = [
     ]
   },
   {
-    id: "gallery-impressions",
-    title: "Dimly Lit Art Gallery",
-    artist: "Chloe (@chloe_loe)",
-    artistDates: "Fotografie",
-    year: "2026 · veröffentlicht am 03.08.",
-    origin: "San Diego Museum of Art, Kalifornien, USA",
-    technique: "Digitale Fotografie · FUJIFILM X-T30 III",
-    location: "Aufnahme: San Diego Museum of Art",
-    type: "Architektur- und Ausstellungsfotografie",
-    image: "Kunstwerke/chloe-5djqaTEjwNo-unsplash.jpg",
-    alt: "Gedämpft beleuchteter Galerieraum mit Gemälden an den Wänden",
+    id: "michelangelo-david",
+    title: "David",
+    artist: "Michelangelo Buonarroti",
+    artistDates: "1475–1564",
+    year: "1501–1504",
+    origin: "Florenz, Republik Florenz (heute Italien)",
+    technique: "Carrara-Marmor, gehauen (Höhe: 5,17 m)",
+    location: "Galleria dell’Accademia, Florenz",
+    type: "Rundplastik · Hochrenaissance",
+    image: "Kunstwerke/canva-michelangelo's-david-sculpture-in-florence-MAG-8jhBwsA.webp",
+    alt: "Marmorskulptur des biblischen David von Michelangelo in der Galleria dell’Accademia in Florenz",
     aspect: 4160 / 6240,
     maxWidth: 2.1,
     maxHeight: 2.6,
     wall: "south",
     x: 8.45,
     history:
-      "Chloe veröffentlichte diese Aufnahme eines gedämpft beleuchteten Galerieraums am 3. August 2026 auf Unsplash. Laut Standortangabe entstand sie im San Diego Museum of Art am El Prado in San Diego.",
+      "Die Operai del Duomo (Dombauhütte von Florenz) beauftragten den erst 26-jährigen Michelangelo 1501 damit, einen bereits Jahrzehnte zuvor begonnenen, riesigen Block aus Carrara-Marmor zu vollenden. Nach der Fertigstellung 1504 wurde die über fünf Meter hohe Statue nicht wie ursprünglich geplant auf einem Strebepfeiler des Doms, sondern als politisches Freiheitssymbol der Republik Florenz vor dem Palazzo Vecchio aufgestellt. 1873 zog das Original zum Schutz vor Witterungseinflüssen in die eigens errichtete Tribuna der Galleria dell’Accademia um.",
     context:
-      "Die Fotografie zeigt den Museumsraum und mehrere ausgestellte Werke, deren Titel und Urheber auf der Unsplash-Seite nicht einzeln genannt werden. Sie ist deshalb als Architektur- und Ausstellungsfotografie katalogisiert und nicht als Werk der abgebildeten Maler.",
+      "Anders als frühere Darstellungen (etwa von Donatello oder Verrocchio), die David nach dem Sieg mit dem abgeschlagenen Haupt Goliaths zeigen, wählt Michelangelo den angespannten Moment unmittelbar vor dem Kampf: Die Schleuder ruht über der linken Schulter, der Blick ist konzentriert auf den Gegner gerichtet. Mit seiner klassischen Kontrapost-Haltung, der anatomischen Präzision und den leicht vergrößerten Händen und Kopfproportionen (ursprünglich für die Untersicht aus großer Höhe berechnet) gilt der David als Schlüsselwerk der italienischen Hochrenaissance.",
     credit:
-      "Foto: Chloe (@chloe_loe), Unsplash, veröffentlicht am 03.08.2026. Standort: San Diego Museum of Art, El Prado, San Diego, CA, USA. Nutzung nach Unsplash-Lizenz.",
+      "Skulptur: Michelangelo Buonarroti (1501–1504), Galleria dell’Accademia, Florenz (gemeinfrei). Reproduktion / Foto: Canva-Medienbibliothek.",
     sources: [
-      { label: "Unsplash · Fotografie", url: "https://unsplash.com/photos/dimly-lit-art-gallery-showcasing-various-paintings-on-display-5djqaTEjwNo" },
-      { label: "Unsplash · Lizenz", url: "https://unsplash.com/license" }
+      { label: "Canva · Foto-Seite", url: "https://www.canva.com/photos/MAG-8jhBwsA-michelangelos-david-skulptur-in-florence/" },
+      { label: "Canva · Bilddatei", url: "https://marketplace.canva.com/hBwsA/MAG-8jhBwsA/1/s2/canva-michelangelo%27s-david-sculpture-in-florence-MAG-8jhBwsA.jpg" },
+      { label: "Galleria dell’Accademia · David", url: "https://www.galleriaaccademiafirenze.it/en/artworks/david-michelangelo/" }
     ]
   }
 ];
