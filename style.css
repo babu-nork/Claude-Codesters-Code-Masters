@@ -15,7 +15,6 @@ html, body {
   
 }
 #erklaerung h2 {
-  font-family: 'Helvetica', sans-serif;
   font-weight: bold;
   font-size: 2em;
   color: white;
@@ -34,10 +33,6 @@ h3{
 h1, h2 {
   margin-left: 15px;
 }
-main p {
-  font-family: 'Helvetica', sans-serif;
-  padding: 5px;
-}
 .vorschau {
   column-count: 2;
   column-gap: 30px;
@@ -50,7 +45,10 @@ main p {
 }
 #weiter {
   list-style: none;
+  display: flex;
+  margin-left: 30px;
 }
+
 .werk {
   break-inside: avoid; 
   display: inline-block; 
@@ -63,6 +61,7 @@ main p {
   background-color: #0000007c;
   border-radius: 10px;
 }
+
 .werk img {
   width: 100%;
   height: auto;
@@ -70,7 +69,6 @@ main p {
   border-radius: 6px;
 }
 .vorschau_index {
-  display: inline-block;
   margin: 0 auto;
 }
 .vorschau_index .werk_index{
@@ -80,8 +78,7 @@ main p {
   display: inline-block;
   width: 100%;
   box-sizing: border-box;
-  margin: 50px 5px 0 70px;
-  margin-bottom: 30px;
+  margin: 50px 5px 30px 70px;
   color: white;
   border: 2px solid black;
   padding: 15px;
@@ -89,7 +86,6 @@ main p {
   border-radius: 10px;
 }
 .home h1 {
-  font-family: 'Helvetica', sans-serif;
   font-weight: bold;
   font-size: 4em;
   color: white;
@@ -108,24 +104,20 @@ main {
   margin-left: 35px;
   
 }
-#weiter {
-  display: flex;
-  margin-left: 30px;
-}
 .start li a, #auswahl_index a, #auswahl a{
-  border: 1px solid #0000007c;
+  border: 1px solid #000000;
   padding: 5px;
   text-decoration: none;
   border-radius: 5px;
   color: white;
   background-color: #0000008d;
   font-size: 20px;
-  box-shadow: #0000007c 0px 2px 6px;
+  box-shadow: #DDDDDD55 0px 2px 6px;
   font-family: 'helvetica', sans-serif;
 }
 
 .footer {
-  background-color: #0000007c;
+  background-color: #000000bb;
   color: #ffffff;
   margin-bottom: 0;
 }
@@ -159,7 +151,7 @@ table th, table td {
   text-decoration: none;
   padding: 20px;
   color: #ffffff;
-  /*KI Konzept für Hover Animation*/
+  /*Mit Hilfe von KI den Hover-Effekt erstellt*/
   background-image: linear-gradient(to bottom, #A5905A, #A5905A);
   background-repeat: no-repeat; 
   background-position: top center;
@@ -168,8 +160,9 @@ table th, table td {
 }
 .nav-links a:hover {
   background-size: 100% 100%;
-  color: #ffffff; /* Ende KI */
+  color: #ffffff; 
 }
+/* Ende Hover-Effekt*/
 
 .nav-links a[aria-current="page"] {
   font-weight: bold;
@@ -180,8 +173,8 @@ main h1 {
   font-size: 45px;
 }
 main p, main ul {
+  padding: 5px;
   color: #ffffff;
-  font-family: 'Helvetica';
   font-size: 25px;
   margin-left: 20px;
 }
